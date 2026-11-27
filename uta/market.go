@@ -254,20 +254,11 @@ type Instrument struct {
 	MaxMarketOrderQty     decimal.Decimal `json:"maxMarketOrderQty"`
 	FundInterval          string          `json:"fundInterval"`
 	MinLeverage           decimal.Decimal `json:"minLeverage"`
-	MaxLeverage           decimal.Decimal `json:"maxLeverage"`
+	MaxLeverage           decimal.Decimal `json:"maxLeverage"` // futures only (no longer returned for MARGIN)
 	OffTime               time.Time       `json:"offTime,format:unixmilli"`
 	LimitOpenTime         time.Time       `json:"limitOpenTime,format:unixmilli"`
 	DeliveryTime          time.Time       `json:"deliveryTime,format:unixmilli"`
 	DeliveryStartTime     time.Time       `json:"deliveryStartTime,format:unixmilli"`
 	DeliveryPeriod        string          `json:"deliveryPeriod"`
 	UnrealizedProfitLimit string          `json:"unrealizedProfitLimit"` // YES/NO (docs: yes/no): restricts increasing positions and withdrawals while unrealized profit exists
-
-	// Margin-only fields.
-	IsIsolatedBaseBorrowable   string          `json:"isIsolatedBaseBorrowable"`   // YES/NO
-	IsIsolatedQuotedBorrowable string          `json:"isIsolatedQuotedBorrowable"` // YES/NO
-	WarningRiskRatio           decimal.Decimal `json:"warningRiskRatio"`
-	LiquidationRiskRatio       decimal.Decimal `json:"liquidationRiskRatio"`
-	MaxCrossedLeverage         decimal.Decimal `json:"maxCrossedLeverage"`
-	MaxIsolatedLeverage        decimal.Decimal `json:"maxIsolatedLeverage"`
-	UserMinBorrow              decimal.Decimal `json:"userMinBorrow"`
 }
