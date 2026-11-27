@@ -88,6 +88,11 @@ type WsKline struct {
 // SubscribeOrderBookService -- public depth channel. depth selects the topic:
 // "books" (full), "books1", "books5", or "books50".
 //
+// From 2026-12-01 (already active in demo trading), "books50" switches from
+// full snapshots on every push to incremental pushes (initial "snapshot"
+// followed by incremental "update"s) and populates WsOrderBook.Pseq for
+// packet-loss detection (previously populated only for "books").
+//
 // For Reality (rtoken) pairs, books1 pushes at all times, while books5,
 // books50 and books push only outside US market hours (internal depth only),
 // so they stay silent during weekday market hours. Once a pair migrates to the
