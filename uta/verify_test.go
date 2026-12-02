@@ -25,6 +25,10 @@ func tolerable(t *testing.T, label string, err error) bool {
 		case "40054", // data is empty
 			"40014", // missing (copy-trading) permission
 			"40029", // account is not a Broker
+			"49310", // account is not a custody user
+			"49311", // no permission to call custody API
+			"49312", // no permission to query custody channel
+			"49319", // custody channel is not enabled
 			"60039": // P2P user does not exist
 			t.Logf("%s: account lacks this capability/data (code=%s) — endpoint+signing OK", label, apiErr.Code)
 			return true
