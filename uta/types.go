@@ -271,3 +271,15 @@ const (
 	CollateralLimitStatusUserLimited     CollateralLimitStatus = "user_limited"
 	CollateralLimitStatusPlatformLimited CollateralLimitStatus = "platform_limited"
 )
+
+// CustodyChannel identifies a third-party custody platform supported by the
+// custody APIs and reported on GET /api/v3/user/sub-list.
+type CustodyChannel string
+
+const (
+	CustodyChannelCopper     CustodyChannel = "copper"
+	CustodyChannelOasis      CustodyChannel = "oasis"
+	CustodyChannelSinohope   CustodyChannel = "sinohope"
+	CustodyChannelFireblocks CustodyChannel = "fireblocks"
+	CustodyChannelOSL        CustodyChannel = "osl"
+)

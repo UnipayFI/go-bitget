@@ -183,14 +183,16 @@ type SubAccountList struct {
 }
 
 type SubAccountInfo struct {
-	SubUID      string    `json:"subUid"`
-	Username    string    `json:"username"`
-	Status      string    `json:"status"`      // normal, freeze
-	AccountMode string    `json:"accountMode"` // CLASSIC, UNIFIED
-	Type        string    `json:"type"`        // normal, virtual, custodian, agent, other
-	Note        string    `json:"note"`
-	CreatedTime time.Time `json:"createdTime,format:unixmilli"`
-	UpdatedTime time.Time `json:"updatedTime,format:unixmilli"`
+	SubUID           string         `json:"subUid"`
+	Username         string         `json:"username"`
+	Status           string         `json:"status"`      // normal, frozen
+	AccountMode      string         `json:"accountMode"` // CLASSIC, UNIFIED
+	Type             string         `json:"type"`        // normal, virtual, custodian, fund_management, agent, other
+	Note             string         `json:"note"`
+	CustodyChannel   CustodyChannel `json:"custodyChannel"` // copper, oasis, sinohope, fireblocks, osl; empty for non-custody sub-accounts
+	IsCustodyManaged bool           `json:"isCustodyManaged"`
+	CreatedTime      time.Time      `json:"createdTime,format:unixmilli"`
+	UpdatedTime      time.Time      `json:"updatedTime,format:unixmilli"`
 }
 
 // CreateSubAccountAPIKeyService -- POST /api/v3/user/create-sub-api (UTA mgt. read & write)
