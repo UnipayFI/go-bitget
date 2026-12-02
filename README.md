@@ -8,7 +8,7 @@ A Go SDK for the [Bitget](https://www.bitget.com/api-doc/uta/intro) exchange, co
 
 | Account system | API | Aligned to |
 |---|---|---|
-| **UTA** — Unified Trading Account | `/api/v3` REST + v3 WebSocket | [2026-11-24](https://www.bitget.com/api-doc/uta/changelog) |
+| **UTA** — Unified Trading Account | `/api/v3` REST + v3 WebSocket | [2026-12-01](https://www.bitget.com/api-doc/uta/changelog) |
 | **Classic** — per-product account | `/api/v2` REST + v2 WebSocket | [2026-11-11](https://www.bitget.com/api-doc/classic/changelog) |
 
 Response structs are reconciled against the live API (not just the docs), so endpoints stay in sync with the dates above.
@@ -172,7 +172,7 @@ JSON handler logs `!ERROR:...` in place of such a value.
 | Position / Strategy | `position.go` `strategy.go` `grid.go` — positions, ADL rank, TPSL/trigger/OCO/trailing-stop/iceberg/TWAP plans, grid bots |
 | CFD | `cfd_*.go` — contracts for difference (gold, oil, forex indices): instruments, tickers, candles, orders, positions, account & transfers |
 | Copy / Earn / Loans / Tax | `copy*.go` (lead & follower) `earn*.go` (Elite, Cash+, savings, SharkFin) `crypto_loan.go` `ins_loan.go` `tax.go` |
-| Broker / Affiliate / P2P / Sub-account | `broker.go` `affiliate.go` `p2p.go` `sub_account.go` |
+| Broker / Affiliate / Custody / P2P / Sub-account | `broker.go` `affiliate.go` `custody.go` `p2p.go` `sub_account.go` |
 | WebSocket | `ws_public.go` `ws_private.go` `ws_trade.go` |
 
 **Classic** (`classic/`)
