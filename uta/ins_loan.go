@@ -364,3 +364,47 @@ type InsLoanBindResult struct {
 	UID        string `json:"uid"`
 	Operate    string `json:"operate"` // bind, unbind
 }
+
+// GetInsLoanMaxTransferableService -- GET /api/v3/ins-loan/max-transferable (UTA mgt. read)
+//
+// Returns the maximum transferable quantity of a coin out of a UTA account in a
+// risk unit. Only the parent account of the transfer-out account, or a UID
+// within the risk unit, can call this endpoint.
+//
+// The result only reflects the institutional loan limit; transfers out of or
+// into a custody sub-account may be subject to additional custody-channel
+// limits.
+//
+// inAccountType selects the destination account type: "spot" (funding), "uta"
+// (unified), or "p2p" (OTC).
+type GetInsLoanMaxTransferableService struct {
+	c      *UTAClient
+	params map[string]string
+}
+
+func (c *UTAClient) NewGetInsLoanMaxTransferableService(toUserID, inAccountType, coin string) *GetInsLoanMaxTransferableService {
+	return &GetInsLoanMaxTransferableService{c: c, params: map[string]string{
+		"toUserId":      toUserID,
+		"inAccountType": inAccountType,
+		"coin":          coin,
+	}}
+}
+
+// SetFromUserID sets the transfer-out UID. Required when called by the parent
+// account; omitted when called by a sub-account UID (which can only query its
+// own quantity). Only supports querying UTA accounts within a risk unit.
+func (s *GetInsLoanMaxTransferableService) SetFromUserID(fromUserID string) *GetInsLoanMaxTransferableService {
+	s.params["fromUserId"] = fromUserID
+	return s
+}
+
+func (s *GetInsLoanMaxTransferableService) Do(ctx context.Context) (*InsLoanMaxTransferable, error) {
+	req := request.Get(ctx, s.c, "/api/v3/ins-loan/max-transferable", s.params).WithSign()
+	return request.Do[InsLoanMaxTransferable](req)
+}
+
+type InsLoanMaxTransferable struct {
+	Coin              string          `json:"coin"`
+	MaxTransfer       decimal.Decimal `json:"maxTransfer"`       // without UTA borrowing
+	BorrowMaxTransfer decimal.Decimal `json:"borrowMaxTransfer"` // with UTA borrowing (0 for loan group -> custody sub-account)
+}
