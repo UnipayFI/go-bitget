@@ -1,6 +1,32 @@
 package uta
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/UnipayFI/go-bitget/common"
+)
+
+func TestInsLoanDecode(t *testing.T) {
+	cases := []struct {
+		label string
+		raw   string
+		dst   func() any
+	}{
+		{
+			label: "ins-loan/risk-unit",
+			raw:   `{"riskUnitId":["1222222222","1222222223"],"riskUnitList":[{"unitId":"1222222222","clientType":"HFT","loanTradingAccountUids":["3333333331","3333333332"],"fundCustodySubAccountUids":["4444444441"]},{"unitId":"1222222223","clientType":"Hedge","loanTradingAccountUids":["3333333333"],"fundCustodySubAccountUids":["4444444442","4444444443"]}]}`,
+			dst:   func() any { return new(InsLoanRiskUnit) },
+		},
+	}
+
+	for _, tc := range cases {
+		dst := tc.dst()
+		if err := common.JSONUnmarshal([]byte(tc.raw), dst); err != nil {
+			t.Fatalf("%s: unmarshal: %v", tc.label, err)
+		}
+		assertCovers(t, tc.label, []byte(tc.raw), dst)
+	}
+}
 
 func TestInsLoan(t *testing.T) {
 	c := testClient(t)

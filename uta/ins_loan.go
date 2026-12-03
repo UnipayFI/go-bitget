@@ -77,8 +77,9 @@ type InsLoanContractPair struct {
 // GetInsLoanRiskUnitService -- GET /api/v3/ins-loan/risk-unit (UTA mgt. read)
 //
 // Returns the risk unit IDs associated with the institutional loan account,
-// and each unit's client type in RiskUnitList. Only the parent account API key
-// can call this endpoint.
+// and each unit's client type, loan trading account UIDs, and custody
+// sub-account UIDs in RiskUnitList. Only the parent account API key can call
+// this endpoint.
 type GetInsLoanRiskUnitService struct {
 	c *UTAClient
 }
@@ -98,8 +99,10 @@ type InsLoanRiskUnit struct {
 }
 
 type InsLoanRiskUnitInfo struct {
-	UnitID     string `json:"unitId"`
-	ClientType string `json:"clientType"` // Hedge, HFT
+	UnitID                    string   `json:"unitId"`
+	ClientType                string   `json:"clientType"` // Hedge, HFT
+	LoanTradingAccountUIDs    []string `json:"loanTradingAccountUids"`
+	FundCustodySubAccountUIDs []string `json:"fundCustodySubAccountUids"`
 }
 
 // GetInsLoanRepaidHistoryService -- GET /api/v3/ins-loan/repaid-history (UTA mgt. read)
