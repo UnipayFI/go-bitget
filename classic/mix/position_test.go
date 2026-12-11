@@ -4,7 +4,20 @@ import (
 	"testing"
 
 	"github.com/UnipayFI/go-bitget/classic/internal/apitest"
+	"github.com/UnipayFI/go-bitget/common"
 )
+
+func TestMixPositionADLRankDecode(t *testing.T) {
+	const raw = `[{"symbol":"MOVEUSDT","marginCoin":"USDT","adlRank":"0.2248","rank":"0.7752","adlPositionRank":"0.9126","holdSide":"long"}]`
+	var got []PositionADLRank
+	if err := common.JSONUnmarshal([]byte(raw), &got); err != nil {
+		t.Fatalf("unmarshal: %v", err)
+	}
+	apitest.AssertCovers(t, "adlRank", []byte(raw), got)
+	if len(got) != 1 || got[0].ADLPositionRank != "0.9126" || got[0].Rank != "0.7752" {
+		t.Fatalf("unexpected decoded adlRank: %+v", got)
+	}
+}
 
 func TestMixPosition(t *testing.T) {
 	c := NewMixClient(apitest.AuthOptions(t)...)

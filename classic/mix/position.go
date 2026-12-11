@@ -127,11 +127,12 @@ func (s *GetPositionADLRankService) Do(ctx context.Context) ([]PositionADLRank, 
 // PositionADLRank is one position's ADL queue rank. A rank closer to 1 means the
 // position is more likely to be auto-deleveraged.
 type PositionADLRank struct {
-	Symbol     string   `json:"symbol"`
-	MarginCoin string   `json:"marginCoin"`
-	ADLRank    string   `json:"adlRank"` // deprecated; use Rank
-	Rank       string   `json:"rank"`
-	HoldSide   HoldSide `json:"holdSide"`
+	Symbol          string   `json:"symbol"`
+	MarginCoin      string   `json:"marginCoin"`
+	ADLRank         string   `json:"adlRank"`         // deprecated; use Rank
+	Rank            string   `json:"rank"`            // ADL rank (by headcount), in (0, 1]
+	ADLPositionRank string   `json:"adlPositionRank"` // ADL rank (by position size), in [0.0001, 1]
+	HoldSide        HoldSide `json:"holdSide"`
 }
 
 // GetHistoryPositionService -- GET /api/v2/mix/position/history-position (private)
