@@ -1,6 +1,22 @@
 package uta
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/UnipayFI/go-bitget/common"
+)
+
+func TestPositionADLRankDecode(t *testing.T) {
+	const raw = `[{"symbol":"MOVEUSDT","marginCoin":"USDT","adlRank":"0.4872","adlPositionRank":"0.9400","holdSide":"long"}]`
+	var got []PositionADLRank
+	if err := common.JSONUnmarshal([]byte(raw), &got); err != nil {
+		t.Fatalf("unmarshal: %v", err)
+	}
+	assertCovers(t, "position/adlRank", []byte(raw), got)
+	if len(got) != 1 || got[0].ADLPositionRank.String() != "0.94" {
+		t.Fatalf("unexpected decoded adlRank: %+v", got)
+	}
+}
 
 func TestPosition(t *testing.T) {
 	c := testClient(t)

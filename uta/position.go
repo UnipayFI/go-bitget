@@ -240,10 +240,11 @@ func (s *GetPositionADLRankService) Do(ctx context.Context) ([]PositionADLRank, 
 
 // PositionADLRank is a single position's ADL queue ranking.
 type PositionADLRank struct {
-	Symbol     string          `json:"symbol"`
-	MarginCoin string          `json:"marginCoin"`
-	ADLRank    decimal.Decimal `json:"adlRank"`
-	HoldSide   PosSide         `json:"holdSide"`
+	Symbol          string          `json:"symbol"`
+	MarginCoin      string          `json:"marginCoin"`
+	ADLRank         decimal.Decimal `json:"adlRank"`         // ADL rank (by headcount), in (0, 1]
+	ADLPositionRank decimal.Decimal `json:"adlPositionRank"` // ADL rank (by position size), in [0.0001, 1]
+	HoldSide        PosSide         `json:"holdSide"`
 }
 
 // GetMaxOpenAvailableService -- POST /api/v3/account/max-open-available (UTA trade read)
