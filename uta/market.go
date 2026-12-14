@@ -96,13 +96,16 @@ type CoinChain struct {
 type AnnouncementType string
 
 const (
-	AnnouncementTypeLatestNews               AnnouncementType = "latest_news"
-	AnnouncementTypeCoinListings             AnnouncementType = "coin_listings"
-	AnnouncementTypeProductUpdates           AnnouncementType = "product_updates"
-	AnnouncementTypeSecurity                 AnnouncementType = "security"
-	AnnouncementTypeAPITrading               AnnouncementType = "api_trading"
-	AnnouncementTypeMaintenanceSystemUpdates AnnouncementType = "maintenance_system_updates"
-	AnnouncementTypeSymbolDelisting          AnnouncementType = "symbol_delisting"
+	AnnouncementTypeLatestNews                    AnnouncementType = "latest_news"
+	AnnouncementTypeCoinListings                  AnnouncementType = "coin_listings"
+	AnnouncementTypeProductUpdates                AnnouncementType = "product_updates"
+	AnnouncementTypeSecurity                      AnnouncementType = "security"
+	AnnouncementTypeAPITrading                    AnnouncementType = "api_trading"
+	AnnouncementTypeMaintenanceSystemUpdates      AnnouncementType = "maintenance_system_updates"
+	AnnouncementTypeSymbolDelisting               AnnouncementType = "symbol_delisting"
+	AnnouncementTypeTradingCompetitionsPromotions AnnouncementType = "trading_competitions_promotions"
+	AnnouncementTypeInstitutionalServices         AnnouncementType = "institutional_services"
+	AnnouncementTypeFiat                          AnnouncementType = "fiat"
 )
 
 // AnnouncementLanguage enumerates the localization codes accepted by the
@@ -170,14 +173,29 @@ func (s *GetAnnouncementsService) Do(ctx context.Context) ([]Announcement, error
 // Announcement is a single platform notice. The docs list its release time as
 // createdTime; the API sends cTime.
 type Announcement struct {
-	AnnID      string           `json:"annId"`
-	AnnTitle   string           `json:"annTitle"`
-	AnnDesc    string           `json:"annDesc"`
-	AnnType    AnnouncementType `json:"annType"`
-	AnnSubType string           `json:"annSubType"`
-	AnnURL     string           `json:"annUrl"`
-	Language   string           `json:"language"`
-	CTime      time.Time        `json:"cTime,format:unixmilli"`
+	AnnID    string           `json:"annId"`
+	AnnTitle string           `json:"annTitle"`
+	AnnDesc  string           `json:"annDesc"`
+	AnnType  AnnouncementType `json:"annType"`
+	// AnnSubType classifies the notice within AnnType:
+	//   - latest_news: announcements, news
+	//   - coin_listings: spot, futures, margin, copy_trading, strategy
+	//   - product_updates: futures, spot, cfd, stock_options, stock_futures,
+	//     uta, margin, copy_trading, trading_bot, earn, crypto_loans, bitget_swap
+	//   - trading_competitions_promotions: ongoing_activities,
+	//     previous_activities, reward_distribution, vip_campaigns, kcgi
+	//   - symbol_delisting: trading_pair_delisting
+	//   - security: security_information
+	//   - institutional_services: campaign_rules, institutional_announcements
+	//   - api_trading: api_announcement
+	//   - fiat: bank_deposit, cash_conversion, p2p, credit_debit_card,
+	//     third_party_payment
+	//   - maintenance_system_updates: asset_maintenance, system_updates,
+	//     spot_maintenance, futures_maintenance
+	AnnSubType string    `json:"annSubType"`
+	AnnURL     string    `json:"annUrl"`
+	Language   string    `json:"language"`
+	CTime      time.Time `json:"cTime,format:unixmilli"`
 }
 
 // GetInstrumentsService -- GET /api/v3/market/instruments

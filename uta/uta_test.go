@@ -113,6 +113,17 @@ func TestAnnouncements(t *testing.T) {
 	}
 	raw := fetchRawGet(t, c, cx, "/api/v3/public/annoucements", params, false)
 	assertCovers(t, "public/annoucements", raw, list)
+
+	filtered, err := c.NewGetAnnouncementsService(AnnouncementLanguageEnUS).
+		SetAnnType(AnnouncementTypeTradingCompetitionsPromotions).
+		SetLimit(2).
+		Do(cx)
+	if err != nil {
+		t.Fatalf("announcements trading_competitions_promotions: %v", err)
+	}
+	if len(filtered) > 0 && filtered[0].AnnType != AnnouncementTypeTradingCompetitionsPromotions {
+		t.Fatalf("filtered annType = %q, want %q", filtered[0].AnnType, AnnouncementTypeTradingCompetitionsPromotions)
+	}
 }
 
 func TestInstruments(t *testing.T) {
