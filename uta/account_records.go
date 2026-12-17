@@ -109,6 +109,9 @@ const (
 	FinancialRecordTraceTransferUserOut  FinancialRecordType = "TRACE_TRANSFER_USER_OUT"
 	FinancialRecordTraceTransferUserIn   FinancialRecordType = "TRACE_TRANSFER_USER_IN"
 	FinancialRecordTraceTransferRefundIn FinancialRecordType = "TRACE_TRANSFER_REFUND_IN"
+	// Fixed-rate loan early-repayment penalty interest entries.
+	FinancialRecordTermPenaltyInterestOut FinancialRecordType = "TERM_PENALTY_INTEREST_OUT"
+	FinancialRecordTermPenaltyInterestIn  FinancialRecordType = "TERM_PENALTY_INTEREST_IN"
 )
 
 // GetFundingFinancialRecordsService -- GET /api/v3/account/funding-financial-records (UTA mgt. read)
@@ -382,8 +385,9 @@ type MaxBorrowable struct {
 // SetRepayModeService -- POST /api/v3/account/set-repay-mode (UTA mgt. read & write)
 //
 // Sets the account's manual-borrow repayment mode ("auto" or "manual"). The
-// setting is per UID: the main account and each sub-account keep their own. The
-// reply data is an empty object.
+// setting is per UID: the main account and each sub-account keep their own.
+// Switching is rejected (error code 25659) while active fixed-rate loan orders
+// exist (fixedLoan > 0). The reply data is an empty object.
 type SetRepayModeService struct {
 	c    *UTAClient
 	body map[string]any
