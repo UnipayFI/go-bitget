@@ -48,9 +48,10 @@ type CoinAsset struct {
 	Balance               decimal.Decimal       `json:"balance"`
 	BalanceOriginal       decimal.Decimal       `json:"balanceOriginal"` // balance without deducting borrowing-related amounts
 	Available             decimal.Decimal       `json:"available"`
-	Debt                  decimal.Decimal       `json:"debt"`
+	Debt                  decimal.Decimal       `json:"debt"` // available - loan + unrealized PnL
+	Loan                  decimal.Decimal       `json:"loan"` // total borrowed amount (floating-rate + fixed-rate outstanding principal)
 	Locked                decimal.Decimal       `json:"locked"`
-	InterestBase          decimal.Decimal       `json:"interestBase"` // debt + abs(min(0, balance + unrealised PnL))
+	InterestBase          decimal.Decimal       `json:"interestBase"` // MAX(0, autoborrow - fixedLoan) + abs(min(0, balance + unrealized PnL))
 	CollateralLimitStatus CollateralLimitStatus `json:"collateralLimitStatus"`
 }
 
