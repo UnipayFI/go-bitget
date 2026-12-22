@@ -44,7 +44,7 @@ func (c *BrokerClient) NewCreateSubaccountAPIKeyService(subUid, passphrase, labe
 	}}
 }
 
-// SetIpList sets the IP whitelist (max 30 entries). Required unless permType is readonly.
+// SetIpList sets the IP whitelist (max 60 entries). Required unless permType is readonly.
 func (s *CreateSubaccountAPIKeyService) SetIPList(ipList []string) *CreateSubaccountAPIKeyService {
 	s.body["ipList"] = ipList
 	return s
@@ -93,7 +93,7 @@ func (s *ModifySubaccountAPIKeyService) SetLabel(label string) *ModifySubaccount
 	return s
 }
 
-// SetIpList overrides the IP whitelist (max 30 entries). An empty list means no change.
+// SetIpList overrides the IP whitelist (max 60 entries). An empty list means no change.
 func (s *ModifySubaccountAPIKeyService) SetIPList(ipList []string) *ModifySubaccountAPIKeyService {
 	s.body["ipList"] = ipList
 	return s

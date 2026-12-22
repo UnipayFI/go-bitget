@@ -200,7 +200,7 @@ type SubAccountInfo struct {
 // Creates an API key for a virtual, Copper custody, or regular sub-account
 // (a regular sub-account must already be in unified account mode). type is
 // "read_write" or "read_only"; permissions are "uta_mgt"/"uta_trade"; ips is the
-// IPv4 whitelist (max 30). Main account only.
+// IPv4 whitelist (max 60). Main account only.
 type CreateSubAccountAPIKeyService struct {
 	c    *UTAClient
 	body map[string]any
@@ -262,7 +262,7 @@ func (s *UpdateSubAccountAPIKeyService) SetPermissions(permissions []string) *Up
 	return s
 }
 
-// SetIps sets the IPv4 whitelist (max 30; an empty array deletes the whitelist).
+// SetIps sets the IPv4 whitelist (max 60; an empty array deletes the whitelist).
 func (s *UpdateSubAccountAPIKeyService) SetIps(ips []string) *UpdateSubAccountAPIKeyService {
 	s.body["ips"] = ips
 	return s

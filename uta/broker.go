@@ -396,7 +396,7 @@ func (s *ModifyBrokerSubAPIKeyService) SetLabel(label string) *ModifyBrokerSubAP
 	return s
 }
 
-// SetIpList sets the IP whitelist (max 30 entries).
+// SetIpList sets the IP whitelist (max 60 entries).
 func (s *ModifyBrokerSubAPIKeyService) SetIPList(ipList []string) *ModifyBrokerSubAPIKeyService {
 	s.body["ipList"] = ipList
 	return s
