@@ -64,7 +64,9 @@ func (s *PlaceOrderService) SetReceiveWindow(ms int64) *PlaceOrderService {
 	return s
 }
 
-// SetStpMode sets the self-trade prevention mode (default none).
+// SetStpMode sets the self-trade prevention mode (default none). Between two
+// sub-accounts, STP applies only when both orders set stpMode to a value other
+// than none.
 func (s *PlaceOrderService) SetStpMode(mode SelfTradePreventionMode) *PlaceOrderService {
 	s.body["stpMode"] = string(mode)
 	return s
@@ -215,18 +217,21 @@ func (s *BatchCancelReplaceOrderService) Do(ctx context.Context) ([]CancelReplac
 
 // BatchOrderItem is one order in a batch place request.
 type BatchOrderItem struct {
-	Symbol                 string    `json:"symbol,omitempty"`
-	Side                   Side      `json:"side"`
-	OrderType              OrderType `json:"orderType"`
-	Force                  Force     `json:"force"`
-	Price                  string    `json:"price,omitempty"`
-	Size                   string    `json:"size"`
-	ClientOrderID          string    `json:"clientOid,omitempty"`
-	StpMode                string    `json:"stpMode,omitempty"`
-	PresetTakeProfitPrice  string    `json:"presetTakeProfitPrice,omitempty"`
-	ExecuteTakeProfitPrice string    `json:"executeTakeProfitPrice,omitempty"`
-	PresetStopLossPrice    string    `json:"presetStopLossPrice,omitempty"`
-	ExecuteStopLossPrice   string    `json:"executeStopLossPrice,omitempty"`
+	Symbol        string    `json:"symbol,omitempty"`
+	Side          Side      `json:"side"`
+	OrderType     OrderType `json:"orderType"`
+	Force         Force     `json:"force"`
+	Price         string    `json:"price,omitempty"`
+	Size          string    `json:"size"`
+	ClientOrderID string    `json:"clientOid,omitempty"`
+	// StpMode sets the self-trade prevention mode (default none). Between two
+	// sub-accounts, STP applies only when both orders set stpMode to a value
+	// other than none.
+	StpMode                string `json:"stpMode,omitempty"`
+	PresetTakeProfitPrice  string `json:"presetTakeProfitPrice,omitempty"`
+	ExecuteTakeProfitPrice string `json:"executeTakeProfitPrice,omitempty"`
+	PresetStopLossPrice    string `json:"presetStopLossPrice,omitempty"`
+	ExecuteStopLossPrice   string `json:"executeStopLossPrice,omitempty"`
 }
 
 // BatchPlaceOrdersService -- POST /api/v2/spot/trade/batch-orders (private, state-changing)

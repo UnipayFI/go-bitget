@@ -111,6 +111,8 @@ const (
 )
 
 // SelfTradePreventionMode controls how self-matching orders are handled.
+// Between two sub-accounts, STP applies only when both orders set stpMode to a
+// value other than none.
 type SelfTradePreventionMode string
 
 const (

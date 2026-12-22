@@ -94,7 +94,8 @@ func (s *PlaceOrderService) SetPresetStopLossExecutePrice(price decimal.Decimal)
 	return s
 }
 
-// SetStpMode sets the self-trade prevention mode.
+// SetStpMode sets the self-trade prevention mode. Between two sub-accounts,
+// STP applies only when both orders set stpMode to a value other than none.
 func (s *PlaceOrderService) SetStpMode(stpMode SelfTradePreventionMode) *PlaceOrderService {
 	s.body["stpMode"] = string(stpMode)
 	return s
@@ -151,17 +152,19 @@ func (s *ClickBackhandService) Do(ctx context.Context) (*OrderRef, error) {
 // BatchOrderItem is a single order in a batch-place request. size, side and
 // orderType are required; price/force are required for limit orders.
 type BatchOrderItem struct {
-	Size                   decimal.Decimal         `json:"size"`
-	Price                  decimal.Decimal         `json:"price,omitzero"`
-	Side                   Side                    `json:"side"`
-	TradeSide              TradeSide               `json:"tradeSide,omitempty"`
-	OrderType              OrderType               `json:"orderType"`
-	Force                  Force                   `json:"force,omitempty"`
-	ClientOrderID          string                  `json:"clientOid,omitempty"`
-	ReduceOnly             ReduceOnly              `json:"reduceOnly,omitempty"`
-	PresetStopSurplusPrice decimal.Decimal         `json:"presetStopSurplusPrice,omitzero"`
-	PresetStopLossPrice    decimal.Decimal         `json:"presetStopLossPrice,omitzero"`
-	StpMode                SelfTradePreventionMode `json:"stpMode,omitempty"`
+	Size                   decimal.Decimal `json:"size"`
+	Price                  decimal.Decimal `json:"price,omitzero"`
+	Side                   Side            `json:"side"`
+	TradeSide              TradeSide       `json:"tradeSide,omitempty"`
+	OrderType              OrderType       `json:"orderType"`
+	Force                  Force           `json:"force,omitempty"`
+	ClientOrderID          string          `json:"clientOid,omitempty"`
+	ReduceOnly             ReduceOnly      `json:"reduceOnly,omitempty"`
+	PresetStopSurplusPrice decimal.Decimal `json:"presetStopSurplusPrice,omitzero"`
+	PresetStopLossPrice    decimal.Decimal `json:"presetStopLossPrice,omitzero"`
+	// StpMode sets the self-trade prevention mode. Between two sub-accounts,
+	// STP applies only when both orders set stpMode to a value other than none.
+	StpMode SelfTradePreventionMode `json:"stpMode,omitempty"`
 }
 
 // BatchPlaceOrderService -- POST /api/v2/mix/order/batch-place-order (private, state-changing)

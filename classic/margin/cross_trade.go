@@ -56,7 +56,8 @@ func (s *PlaceCrossOrderService) SetClientOrderID(clientOid string) *PlaceCrossO
 	return s
 }
 
-// SetStpMode sets the self-trade prevention mode.
+// SetStpMode sets the self-trade prevention mode. Between two sub-accounts,
+// STP applies only when both orders set stpMode to a value other than none.
 func (s *PlaceCrossOrderService) SetStpMode(mode SelfTradePreventionMode) *PlaceCrossOrderService {
 	s.body["stpMode"] = string(mode)
 	return s
@@ -76,15 +77,17 @@ type CrossPlaceOrderResult struct {
 
 // CrossBatchOrderItem is one order in a cross-margin batch placement request.
 type CrossBatchOrderItem struct {
-	Side          Side                    `json:"side"`
-	OrderType     OrderType               `json:"orderType"`
-	Force         Force                   `json:"force,omitempty"`
-	Price         decimal.Decimal         `json:"price,omitzero"`
-	BaseSize      decimal.Decimal         `json:"baseSize,omitzero"`
-	QuoteSize     decimal.Decimal         `json:"quoteSize,omitzero"`
-	LoanType      LoanType                `json:"loanType"`
-	ClientOrderID string                  `json:"clientOid,omitempty"`
-	StpMode       SelfTradePreventionMode `json:"stpMode,omitempty"`
+	Side          Side            `json:"side"`
+	OrderType     OrderType       `json:"orderType"`
+	Force         Force           `json:"force,omitempty"`
+	Price         decimal.Decimal `json:"price,omitzero"`
+	BaseSize      decimal.Decimal `json:"baseSize,omitzero"`
+	QuoteSize     decimal.Decimal `json:"quoteSize,omitzero"`
+	LoanType      LoanType        `json:"loanType"`
+	ClientOrderID string          `json:"clientOid,omitempty"`
+	// StpMode sets the self-trade prevention mode. Between two sub-accounts,
+	// STP applies only when both orders set stpMode to a value other than none.
+	StpMode SelfTradePreventionMode `json:"stpMode,omitempty"`
 }
 
 // PlaceCrossBatchOrderService -- POST /api/v2/margin/crossed/batch-place-order (cross-margin trade)

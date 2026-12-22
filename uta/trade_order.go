@@ -73,7 +73,8 @@ func (s *PlaceOrderService) SetReduceOnly(reduceOnly ReduceOnly) *PlaceOrderServ
 }
 
 // SetStpMode sets the self-trade prevention mode (none, cancel_taker,
-// cancel_maker, cancel_both).
+// cancel_maker, cancel_both). Between two sub-accounts, STP applies only when
+// both orders set stpMode to a value other than none.
 func (s *PlaceOrderService) SetStpMode(stpMode string) *PlaceOrderService {
 	s.body["stpMode"] = stpMode
 	return s

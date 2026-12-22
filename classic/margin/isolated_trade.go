@@ -47,6 +47,8 @@ func (s *PlaceIsolatedOrderService) SetClientOrderID(clientOid string) *PlaceIso
 	return s
 }
 
+// SetStpMode sets the self-trade prevention mode. Between two sub-accounts,
+// STP applies only when both orders set stpMode to a value other than none.
 func (s *PlaceIsolatedOrderService) SetStpMode(stpMode SelfTradePreventionMode) *PlaceIsolatedOrderService {
 	s.body["stpMode"] = string(stpMode)
 	return s
@@ -87,15 +89,17 @@ func (s *BatchPlaceIsolatedOrderService) Do(ctx context.Context) (*IsolatedBatch
 // decimal fields use ,omitzero so a zero value is dropped (a serialized "0"
 // would break, e.g., market orders that omit price).
 type IsolatedBatchOrderItem struct {
-	Side          Side                    `json:"side"`
-	OrderType     OrderType               `json:"orderType"`
-	Force         Force                   `json:"force"`
-	LoanType      LoanType                `json:"loanType"`
-	Price         decimal.Decimal         `json:"price,omitzero"`
-	BaseSize      decimal.Decimal         `json:"baseSize,omitzero"`
-	QuoteSize     decimal.Decimal         `json:"quoteSize,omitzero"`
-	ClientOrderID string                  `json:"clientOid,omitempty"`
-	StpMode       SelfTradePreventionMode `json:"stpMode,omitempty"`
+	Side          Side            `json:"side"`
+	OrderType     OrderType       `json:"orderType"`
+	Force         Force           `json:"force"`
+	LoanType      LoanType        `json:"loanType"`
+	Price         decimal.Decimal `json:"price,omitzero"`
+	BaseSize      decimal.Decimal `json:"baseSize,omitzero"`
+	QuoteSize     decimal.Decimal `json:"quoteSize,omitzero"`
+	ClientOrderID string          `json:"clientOid,omitempty"`
+	// StpMode sets the self-trade prevention mode. Between two sub-accounts,
+	// STP applies only when both orders set stpMode to a value other than none.
+	StpMode SelfTradePreventionMode `json:"stpMode,omitempty"`
 }
 
 // IsolatedBatchOrderResult is the per-order outcome of a batch-place request.

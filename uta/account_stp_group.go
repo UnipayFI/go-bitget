@@ -11,9 +11,10 @@ import (
 // CreateSTPGroupService -- POST /api/v3/account/create-stp-groups (UTA mgt. read & write)
 //
 // Creates a custom Self-Trade Prevention (STP) group. Sub-accounts in the same
-// group never match against each other; sub-accounts in different groups trade
-// with each other normally. groupName (max 32 chars) must be unique. Only
-// available to MM (Market Maker) whitelist users.
+// group never match against each other (provided both orders set stpMode to a
+// value other than none); sub-accounts in different groups trade with each
+// other normally. groupName (max 32 chars) must be unique. Only available to
+// MM (Market Maker) whitelist users.
 type CreateSTPGroupService struct {
 	c    *UTAClient
 	body map[string]any

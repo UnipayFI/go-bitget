@@ -30,7 +30,10 @@ type BatchOrderItem struct {
 	TimeInForce   TimeInForce     `json:"timeInForce,omitempty"`
 	PosSide       PosSide         `json:"posSide,omitempty"`
 	ClientOrderID string          `json:"clientOid,omitempty"`
-	StpMode       string          `json:"stpMode,omitempty"`
+	// StpMode sets the self-trade prevention mode (none, cancel_taker,
+	// cancel_maker, cancel_both). Between two sub-accounts, STP applies only
+	// when both orders set stpMode to a value other than none.
+	StpMode string `json:"stpMode,omitempty"`
 	// PxAmendType is "no" (default: reject an out-of-band limit price) or "yes"
 	// (adjust it to the best value within the price limit range).
 	PxAmendType string `json:"pxAmendType,omitempty"`

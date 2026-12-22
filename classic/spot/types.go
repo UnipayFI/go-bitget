@@ -36,7 +36,9 @@ const (
 	OrderStatusCancelled       OrderStatus = "cancelled"
 )
 
-// SelfTradePreventionMode controls how self-trades are prevented.
+// SelfTradePreventionMode controls how self-trades are prevented. Between two
+// sub-accounts, STP applies only when both orders set stpMode to a value other
+// than none.
 type SelfTradePreventionMode string
 
 const (
