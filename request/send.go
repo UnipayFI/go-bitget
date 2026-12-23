@@ -114,7 +114,10 @@ func DoRaw(r *Request) ([]byte, error) {
 func (r *Request) prepare() error {
 	r.r.URL = r.fullURL()
 	r.r.Method = r.method
-	if r.bodyJSON != "" {
+	if r.contentType != "" {
+		r.r.SetHeader("Content-Type", r.contentType)
+		r.r.SetBody(r.rawBody)
+	} else if r.bodyJSON != "" {
 		r.r.SetHeader("Content-Type", "application/json")
 		r.r.SetBody(r.bodyJSON)
 	}
@@ -148,7 +151,9 @@ func (r *Request) prepare() error {
 		return err
 	}
 
-	r.r.SetHeader("Content-Type", "application/json")
+	if r.contentType == "" {
+		r.r.SetHeader("Content-Type", "application/json")
+	}
 	r.r.SetHeader("ACCESS-KEY", apiKey)
 	r.r.SetHeader("ACCESS-SIGN", sign)
 	r.r.SetHeader("ACCESS-TIMESTAMP", ts)

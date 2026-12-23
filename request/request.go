@@ -1,8 +1,12 @@
 package request
 
 import (
+	"bytes"
 	"context"
+	"errors"
+	"io"
 	"maps"
+	"mime/multipart"
 	"net/http"
 	"sort"
 	"strings"
@@ -32,14 +36,16 @@ type kv struct {
 }
 
 type Request struct {
-	client   Client
-	r        *resty.Request
-	method   string
-	path     string
-	query    []kv
-	bodyJSON string
-	needSign bool
-	err      error
+	client      Client
+	r           *resty.Request
+	method      string
+	path        string
+	query       []kv
+	bodyJSON    string
+	rawBody     []byte
+	contentType string
+	needSign    bool
+	err         error
 }
 
 func newRequest(ctx context.Context, c Client, method, path string) *Request {
@@ -69,6 +75,48 @@ func Get(ctx context.Context, c Client, path string, params ...map[string]string
 func Post(ctx context.Context, c Client, path string, body ...map[string]any) *Request {
 	r := newRequest(ctx, c, http.MethodPost, path)
 	r.setBody(mergeBody(body...))
+	return r
+}
+
+// PostMultipart builds a multipart/form-data POST request with text form fields
+// and a single uploaded file part. Because multipart bodies carry binary data
+// and a generated MIME boundary, the signed prehash leaves the body empty.
+func PostMultipart(ctx context.Context, c Client, path string, fields map[string]string, fileField, fileName string, file io.Reader) *Request {
+	r := newRequest(ctx, c, http.MethodPost, path)
+	if file == nil {
+		r.err = errors.New("multipart file reader is nil")
+		return r
+	}
+	var buf bytes.Buffer
+	w := multipart.NewWriter(&buf)
+	if len(fields) > 0 {
+		keys := make([]string, 0, len(fields))
+		for k := range fields {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		for _, k := range keys {
+			if err := w.WriteField(k, fields[k]); err != nil {
+				r.err = err
+				return r
+			}
+		}
+	}
+	part, err := w.CreateFormFile(fileField, fileName)
+	if err != nil {
+		r.err = err
+		return r
+	}
+	if _, err := io.Copy(part, file); err != nil {
+		r.err = err
+		return r
+	}
+	if err := w.Close(); err != nil {
+		r.err = err
+		return r
+	}
+	r.rawBody = buf.Bytes()
+	r.contentType = w.FormDataContentType()
 	return r
 }
 
