@@ -29,7 +29,8 @@ func tolerable(t *testing.T, label string, err error) bool {
 			"49311", // no permission to call custody API
 			"49312", // no permission to query custody channel
 			"49319", // custody channel is not enabled
-			"60039": // P2P user does not exist
+			"60039", // P2P user does not exist
+			"60051": // P2P merchant level is not supported
 			t.Logf("%s: account lacks this capability/data (code=%s) — endpoint+signing OK", label, apiErr.Code)
 			return true
 		}

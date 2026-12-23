@@ -504,9 +504,13 @@ type P2POrder struct {
 	Quantity     decimal.Decimal `json:"quantity"`
 	Fee          decimal.Decimal `json:"fee"`
 	Counterparty string          `json:"counterparty"`
-	Status       string          `json:"status"`
-	CreatedTime  time.Time       `json:"createdTime,format:unixmilli"`
-	UpdatedTime  time.Time       `json:"updatedTime,format:unixmilli"`
+	// CounterpartyRealName is the counterparty's KYC-verified name (empty if KYC
+	// is incomplete). Encrypted with the merchant's configured P2P chat public
+	// key; decrypt with the corresponding private key.
+	CounterpartyRealName string    `json:"counterpartyRealName"`
+	Status               string    `json:"status"`
+	CreatedTime          time.Time `json:"createdTime,format:unixmilli"`
+	UpdatedTime          time.Time `json:"updatedTime,format:unixmilli"`
 }
 
 // GetP2PAllOrdersService -- GET /api/v3/p2p/all-orders (UTA P2P read)
@@ -696,6 +700,51 @@ type P2PUserEquityDetail struct {
 	MaxAdvBuyLimit       decimal.Decimal `json:"maxAdvBuyLimit"`
 	TotalMaxPendingOrder string          `json:"totalMaxPendingOrder"`
 	AdvMaxPendingOrder   string          `json:"advMaxPendingOrder"`
+}
+
+// GetP2PCounterpartyInfoService -- GET /api/v3/p2p/counterparty-info (UTA P2P read)
+//
+// Returns the counterparty's profile and trading statistics for an ongoing
+// order or an order from the last 90 days (older orders return 60080). Only
+// main accounts of Advanced merchants or higher are eligible (60051).
+// Sensitive fields in the response (such as RealName) are encrypted with the
+// merchant's configured P2P chat public key.
+type GetP2PCounterpartyInfoService struct {
+	c      *UTAClient
+	params map[string]string
+}
+
+func (c *UTAClient) NewGetP2PCounterpartyInfoService(orderID string) *GetP2PCounterpartyInfoService {
+	return &GetP2PCounterpartyInfoService{c: c, params: map[string]string{"orderId": orderID}}
+}
+
+func (s *GetP2PCounterpartyInfoService) Do(ctx context.Context) (*P2PCounterpartyInfo, error) {
+	req := request.Get(ctx, s.c, "/api/v3/p2p/counterparty-info", s.params).WithSign()
+	return request.Do[P2PCounterpartyInfo](req)
+}
+
+// P2PCounterpartyInfo is the counterparty's P2P profile and trading statistics.
+type P2PCounterpartyInfo struct {
+	NickName string `json:"nickName"`
+	// RealName is the counterparty's KYC-verified name, encrypted with the
+	// merchant's configured P2P chat public key.
+	RealName             string          `json:"realName"`
+	Role                 string          `json:"role"`         // buyer, seller
+	IsMerchant           string          `json:"isMerchant"`   // yes, no
+	AccountLevel         string          `json:"accountLevel"` // starter, advanced, master
+	KYCLevel             string          `json:"kycLevel"`     // none, basic, advanced
+	EmailBound           string          `json:"emailBound"`   // yes, no
+	MobileBound          string          `json:"mobileBound"`  // yes, no
+	CompletedOrderNum    string          `json:"completedOrderNum"`
+	CompletedOrderNum30D string          `json:"completedOrderNum30D"`
+	CompletedRate30D     decimal.Decimal `json:"completedRate30D"`
+	AvgPayTime30D        string          `json:"avgPayTime30D"`
+	AvgReleaseTime30D    string          `json:"avgReleaseTime30D"`
+	TradeVolume30D       decimal.Decimal `json:"tradeVolume30D"`
+	PositiveRate         decimal.Decimal `json:"positiveRate"`
+	AppealCount30D       string          `json:"appealCount30D"`
+	FirstTrade           string          `json:"firstTrade"` // yes, no
+	RegisterTime         time.Time       `json:"registerTime,format:unixmilli"`
 }
 
 // GetP2PCurrenciesService -- GET /api/v3/p2p/currencies (UTA P2P read)
