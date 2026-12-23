@@ -100,19 +100,19 @@ func TestAnnouncements(t *testing.T) {
 	c := testPublicClient()
 	cx := ctx(t)
 	params := map[string]string{"language": string(AnnouncementLanguageEnUS)}
-	list, err := c.NewGetAnnouncementsService(AnnouncementLanguageEnUS).Do(cx)
+	page, err := c.NewGetAnnouncementsService(AnnouncementLanguageEnUS).Do(cx)
 	if err != nil {
 		t.Fatalf("announcements: %v", err)
 	}
-	if len(list) == 0 {
+	if len(page.List) == 0 {
 		t.Fatal("no announcements returned")
 	}
-	t.Logf("first: %+v", list[0])
-	if list[0].CTime.IsZero() {
-		t.Fatal("announcement cTime is zero")
+	t.Logf("first: %+v cursor=%s", page.List[0], page.Cursor)
+	if page.List[0].CreatedTime.IsZero() {
+		t.Fatal("announcement createdTime is zero")
 	}
 	raw := fetchRawGet(t, c, cx, "/api/v3/public/annoucements", params, false)
-	assertCovers(t, "public/annoucements", raw, list)
+	assertCovers(t, "public/annoucements", raw, page)
 
 	filtered, err := c.NewGetAnnouncementsService(AnnouncementLanguageEnUS).
 		SetAnnType(AnnouncementTypeTradingCompetitionsPromotions).
@@ -121,8 +121,8 @@ func TestAnnouncements(t *testing.T) {
 	if err != nil {
 		t.Fatalf("announcements trading_competitions_promotions: %v", err)
 	}
-	if len(filtered) > 0 && filtered[0].AnnType != AnnouncementTypeTradingCompetitionsPromotions {
-		t.Fatalf("filtered annType = %q, want %q", filtered[0].AnnType, AnnouncementTypeTradingCompetitionsPromotions)
+	if len(filtered.List) > 0 && filtered.List[0].AnnType != AnnouncementTypeTradingCompetitionsPromotions {
+		t.Fatalf("filtered annType = %q, want %q", filtered.List[0].AnnType, AnnouncementTypeTradingCompetitionsPromotions)
 	}
 }
 

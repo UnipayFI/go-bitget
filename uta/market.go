@@ -149,7 +149,7 @@ func (s *GetAnnouncementsService) SetEndTime(t time.Time) *GetAnnouncementsServi
 	return s
 }
 
-// SetCursor pages on: pass the last annId of the previous page.
+// SetCursor pages on: pass the cursor returned by the previous response.
 func (s *GetAnnouncementsService) SetCursor(cursor string) *GetAnnouncementsService {
 	s.params["cursor"] = cursor
 	return s
@@ -161,17 +161,18 @@ func (s *GetAnnouncementsService) SetLimit(limit int) *GetAnnouncementsService {
 	return s
 }
 
-func (s *GetAnnouncementsService) Do(ctx context.Context) ([]Announcement, error) {
+func (s *GetAnnouncementsService) Do(ctx context.Context) (*AnnouncementList, error) {
 	req := request.Get(ctx, s.c, "/api/v3/public/annoucements", s.params)
-	resp, err := request.Do[[]Announcement](req)
-	if err != nil {
-		return nil, err
-	}
-	return *resp, nil
+	return request.Do[AnnouncementList](req)
 }
 
-// Announcement is a single platform notice. The docs list its release time as
-// createdTime; the API sends cTime.
+// AnnouncementList is a page of platform announcements with its pagination cursor.
+type AnnouncementList struct {
+	List   []Announcement `json:"list"`
+	Cursor string         `json:"cursor"`
+}
+
+// Announcement is a single platform notice.
 type Announcement struct {
 	AnnID    string           `json:"annId"`
 	AnnTitle string           `json:"annTitle"`
@@ -192,10 +193,10 @@ type Announcement struct {
 	//     third_party_payment
 	//   - maintenance_system_updates: asset_maintenance, system_updates,
 	//     spot_maintenance, futures_maintenance
-	AnnSubType string    `json:"annSubType"`
-	AnnURL     string    `json:"annUrl"`
-	Language   string    `json:"language"`
-	CTime      time.Time `json:"cTime,format:unixmilli"`
+	AnnSubType  string    `json:"annSubType"`
+	AnnURL      string    `json:"annUrl"`
+	Language    string    `json:"language"`
+	CreatedTime time.Time `json:"createdTime,format:unixmilli"`
 }
 
 // GetInstrumentsService -- GET /api/v3/market/instruments
