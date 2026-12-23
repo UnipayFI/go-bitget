@@ -70,23 +70,25 @@ func (s *GetAnnouncementsService) SetLimit(limit int) *GetAnnouncementsService {
 	return s
 }
 
-func (s *GetAnnouncementsService) Do(ctx context.Context) ([]Announcement, error) {
+func (s *GetAnnouncementsService) Do(ctx context.Context) (*AnnouncementList, error) {
 	req := request.Get(ctx, s.c, "/api/v2/public/annoucements", s.params)
-	resp, err := request.Do[[]Announcement](req)
-	if err != nil {
-		return nil, err
-	}
-	return *resp, nil
+	return request.Do[AnnouncementList](req)
+}
+
+// AnnouncementList is a page of platform announcements with its pagination cursor.
+type AnnouncementList struct {
+	List   []Announcement `json:"list"`
+	Cursor string         `json:"cursor"`
 }
 
 // Announcement is a single platform notice.
 type Announcement struct {
-	AnnID      string           `json:"annId"`
-	AnnTitle   string           `json:"annTitle"`
-	AnnDesc    string           `json:"annDesc"` // brief description (deprecated upstream)
-	AnnType    AnnouncementType `json:"annType"`
-	AnnSubType string           `json:"annSubType"`
-	AnnURL     string           `json:"annUrl"`
-	Language   string           `json:"language"`
-	CTime      time.Time        `json:"cTime,format:unixmilli"`
+	AnnID       string           `json:"annId"`
+	AnnTitle    string           `json:"annTitle"`
+	AnnDesc     string           `json:"annDesc"` // brief description (deprecated upstream)
+	AnnType     AnnouncementType `json:"annType"`
+	AnnSubType  string           `json:"annSubType"`
+	AnnURL      string           `json:"annUrl"`
+	Language    string           `json:"language"`
+	CreatedTime time.Time        `json:"createdTime,format:unixmilli"`
 }
