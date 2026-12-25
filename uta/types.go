@@ -65,6 +65,12 @@ func (r ReduceOnly) Bool() bool {
 // disabled. When enabled, and the received coin does not support borrowing
 // while the spent coin does, the system borrows the spent coin to cover the
 // shortfall if its available balance is insufficient.
+//
+// From 2026-12-24, placing an order with CategorySpot and AutoBorrowYes is no
+// longer supported and is rejected; use CategoryMargin instead. Auto-borrow
+// orders report CategoryMargin across order query, cancel, history and
+// WebSocket order channels, and must be queried or cancelled with
+// CategoryMargin.
 type AutoBorrow string
 
 const (

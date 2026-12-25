@@ -69,7 +69,9 @@ type WsNewOrder struct {
 	// PxAmendType is "no" (default: reject an out-of-band limit price) or "yes"
 	// (adjust it to the best value within the price limit range).
 	PxAmendType string `json:"pxAmendType,omitempty"`
-	// AutoBorrow enables auto-borrowing of the spent coin (spot orders only).
+	// AutoBorrow enables auto-borrowing of the spent coin. From 2026-12-24,
+	// CategorySpot + AutoBorrowYes is rejected; place auto-borrow orders with
+	// CategoryMargin instead.
 	AutoBorrow AutoBorrow `json:"autoBorrow,omitempty"`
 	// Venue (VenueInternalMarket or VenueLitMarket; omit it for the default
 	// strategy) and RTokenTimeInForce (default RTokenTimeInForceGTD) set a
@@ -152,7 +154,8 @@ func (t *UTATradeConn) BatchModifyOrders(ctx context.Context, category Category,
 }
 
 // CancelOrder cancels a single order. Reality stock pairs (rtoken, e.g.
-// rAAPLUSDT) are supported and share the crypto rate limit.
+// rAAPLUSDT) are supported and share the crypto rate limit. From 2026-12-24,
+// pass CategoryMargin for auto-borrow orders.
 func (t *UTATradeConn) CancelOrder(ctx context.Context, category Category, cancel WsCancelOrder) (*WsOrderAck, error) {
 	return t.single(ctx, category, "cancel-order", cancel)
 }

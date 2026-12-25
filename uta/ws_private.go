@@ -104,7 +104,7 @@ func (s *SubscribeOrderService) Do(ctx context.Context, cb WsHandler[WsOrder]) (
 }
 
 type WsOrder struct {
-	Category      Category        `json:"category"`
+	Category      Category        `json:"category"` // auto-borrow orders report CategoryMargin from 2026-12-24
 	Symbol        string          `json:"symbol"`
 	OrderID       string          `json:"orderId"`
 	ClientOrderID string          `json:"clientOid"`

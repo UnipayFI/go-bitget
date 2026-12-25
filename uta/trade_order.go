@@ -94,8 +94,9 @@ func (s *PlaceOrderService) SetMarginMode(marginMode MarginMode) *PlaceOrderServ
 	return s
 }
 
-// SetAutoBorrow toggles auto-borrowing of the spent coin (spot orders only,
-// defaults to AutoBorrowNo).
+// SetAutoBorrow toggles auto-borrowing of the spent coin (defaults to
+// AutoBorrowNo). From 2026-12-24, CategorySpot + AutoBorrowYes is rejected;
+// place auto-borrow orders with CategoryMargin instead.
 func (s *PlaceOrderService) SetAutoBorrow(autoBorrow AutoBorrow) *PlaceOrderService {
 	s.body["autoBorrow"] = string(autoBorrow)
 	return s
@@ -363,7 +364,8 @@ func (s *CancelOrderService) SetClientOrderID(clientOid string) *CancelOrderServ
 	return s
 }
 
-// SetCategory sets the product category.
+// SetCategory sets the product category. From 2026-12-24, pass CategoryMargin
+// for auto-borrow orders.
 func (s *CancelOrderService) SetCategory(category Category) *CancelOrderService {
 	s.body["category"] = string(category)
 	return s

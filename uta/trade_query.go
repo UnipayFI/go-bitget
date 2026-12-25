@@ -20,7 +20,7 @@ type FeeDetail struct {
 type Order struct {
 	OrderID       string          `json:"orderId"`
 	ClientOrderID string          `json:"clientOid"`
-	Category      Category        `json:"category"`
+	Category      Category        `json:"category"` // auto-borrow orders report CategoryMargin from 2026-12-24
 	Symbol        string          `json:"symbol"`
 	OrderType     OrderType       `json:"orderType"`
 	Side          Side            `json:"side"`
@@ -101,6 +101,8 @@ func (c *UTAClient) NewGetOpenOrdersService() *GetOpenOrdersService {
 	return &GetOpenOrdersService{c: c, params: map[string]string{}}
 }
 
+// SetCategory filters orders by product category (pass CategoryMargin for
+// auto-borrow orders from 2026-12-24).
 func (s *GetOpenOrdersService) SetCategory(category Category) *GetOpenOrdersService {
 	s.params["category"] = string(category)
 	return s
@@ -141,7 +143,8 @@ func (s *GetOpenOrdersService) Do(ctx context.Context) (*OrderList, error) {
 // GetOrderHistoryService -- GET /api/v3/trade/history-orders (UTA trade read)
 //
 // Returns the account's historical (filled / cancelled) orders for a product
-// category, paginated by cursor and bounded to a 90-day access window.
+// category, paginated by cursor and bounded to a 90-day access window. From
+// 2026-12-24, pass CategoryMargin to query auto-borrow orders.
 type GetOrderHistoryService struct {
 	c      *UTAClient
 	params map[string]string
@@ -291,7 +294,7 @@ type Fill struct {
 	ExecLinkID    string          `json:"execLinkId"`
 	OrderID       string          `json:"orderId"`
 	ClientOrderID string          `json:"clientOid"`
-	Category      Category        `json:"category"`
+	Category      Category        `json:"category"` // auto-borrow orders report CategoryMargin from 2026-12-24
 	Symbol        string          `json:"symbol"`
 	OrderType     OrderType       `json:"orderType"`
 	Side          Side            `json:"side"`
